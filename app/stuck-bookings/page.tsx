@@ -20,6 +20,7 @@ import api from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { RescheduleDialog } from "./RescheduleDialog";
 import { OrphanReports } from "./OrphanReports";
+import { StrandedConsent } from "./StrandedConsent";
 import {
   type StuckBooking, type StuckBookingsResponse,
   whyStuck, rupees, toYmd, RETRY_CAP,
@@ -205,6 +206,8 @@ export default function StuckBookingsPage() {
             and need an operator to supply the missing identity. Renders only when
             something is stranded. */}
         <OrphanReports onLinked={() => load({ silent: true })} />
+
+        <StrandedConsent />
 
         {loading ? (
           <div className="flex flex-col gap-2">
